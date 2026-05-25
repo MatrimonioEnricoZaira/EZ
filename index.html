@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enrico & Zaira — 29 Agosto 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FAF7F2;
+  --sand:#E8E0D4;
+  --olive:#7A8B6F;
+  --olive-dark:#5C6B52;
+  --gold:#C4A96A;
+  --charcoal:#2C2C2C;
+  --warm-gray:#6B6560;
+  --blush:#E8D5C8;
+  --white:#FFFFFF;
+  --error:#C45B5B;
+  --success:#6B8F5E;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Josefin Sans',sans-serif;
+  background:var(--cream);
+  color:var(--charcoal);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:2rem;
+  background:var(--cream);
+  overflow:hidden;
+}
+/* Subtle photo backgrounds */
+.hero-bg{
+  position:absolute;inset:0;
+  display:flex;
+  pointer-events:none;
+}
+.hero-bg-img{
+  flex:1;
+  background-size:cover;
+  background-position:center;
+  opacity:.08;
+  filter:saturate(.4) contrast(.9);
+  transition:opacity 1.5s;
+}
+.hero-bg-img.left{background-image:url('santuario.jpg')}
+.hero-bg-img.right{background-image:url('oasi.jpg')}
+.hero-bg-fade{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at center, var(--cream) 25%, transparent 70%),
+    linear-gradient(90deg, var(--cream) 0%, transparent 20%, transparent 80%, var(--cream) 100%),
+    linear-gradient(180deg, var(--cream) 0%, transparent 15%, transparent 85%, var(--cream) 100%);
+  pointer-events:none;
+}
+
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q35 25 55 30 Q35 35 30 55 Q25 35 5 30 Q25 25 30 5z' fill='none' stroke='%23C4A96A' stroke-width='.3' opacity='.15'/%3E%3C/svg%3E");
+  opacity:.35;pointer-events:none;
+}
+.hero-content{position:relative;z-index:2}
+
+.ampersand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:var(--gold);
+  font-style:italic;
+  font-weight:300;
+  display:block;
+  margin:.2rem 0;
+  opacity:0;animation:fadeUp .8s .3s ease forwards;
+}
+.names{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:300;
+  letter-spacing:.04em;
+  line-height:1.15;
+  opacity:0;animation:fadeUp .8s .1s ease forwards;
+}
+.names span{display:block}
+
+.divider{
+  width:80px;height:1px;
+  background:var(--gold);
+  margin:1.8rem auto;
+  opacity:0;animation:fadeUp .8s .5s ease forwards;
+}
+.date-line{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-weight:400;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--warm-gray);
+  opacity:0;animation:fadeUp .8s .6s ease forwards;
+}
+.venue-line{
+  margin-top:.6rem;
+  font-size:.95rem;
+  letter-spacing:.08em;
+  color:var(--olive);
+  opacity:0;animation:fadeUp .8s .75s ease forwards;
+}
+
+.scroll-cta{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  text-decoration:none;color:var(--warm-gray);
+  font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s 1.2s ease forwards;
+  z-index:2;
+}
+.scroll-cta svg{
+  width:20px;height:20px;
+  animation:bounce 2s infinite;
+}
+
+/* ── VENUE SECTION ── */
+.venues{
+  padding:3rem 1.5rem 3.5rem;
+  max-width:900px;
+  margin:0 auto;
+}
+.venues-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.4rem,3vw,1.8rem);
+  font-weight:300;
+  text-align:center;
+  color:var(--warm-gray);
+  margin-bottom:2rem;
+  letter-spacing:.06em;
+}
+.venues-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+@media(max-width:600px){.venues-grid{grid-template-columns:1fr;gap:1.2rem}}
+
+.venue-card{
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--white);
+  border:1px solid var(--sand);
+  transition:transform .3s,box-shadow .3s;
+}
+.venue-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+.venue-card img{
+  width:100%;height:200px;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.85);
+  transition:filter .4s;
+}
+.venue-card:hover img{filter:saturate(1)}
+.venue-card-body{
+  padding:1.2rem 1.4rem;
+}
+.venue-card-body h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:500;
+  color:var(--charcoal);margin-bottom:.25rem;
+}
+.venue-card-body p{
+  font-size:.8rem;color:var(--warm-gray);
+  letter-spacing:.03em;
+}
+
+.venues-divider{
+  width:60px;height:1px;
+  background:var(--gold);
+  margin:2.5rem auto 0;
+}
+
+/* ── FORM SECTION ── */
+.rsvp-section{
+  max-width:680px;
+  margin:0 auto;
+  padding:2rem 1.5rem 5rem;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:300;
+  text-align:center;
+  margin-bottom:.5rem;
+}
+.section-sub{
+  text-align:center;
+  color:var(--warm-gray);
+  font-size:.9rem;
+  margin-bottom:2.5rem;
+  letter-spacing:.04em;
+}
+
+/* Guest cards */
+.guests-container{display:flex;flex-direction:column;gap:1.2rem}
+
+.guest-card{
+  background:var(--white);
+  border:1px solid var(--sand);
+  border-radius:12px;
+  padding:1.8rem;
+  position:relative;
+  transition:box-shadow .3s;
+}
+.guest-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.06)}
+
+.guest-card-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1.2rem;
+}
+.guest-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:500;color:var(--olive);
+}
+.remove-guest{
+  background:none;border:none;cursor:pointer;
+  color:var(--warm-gray);font-size:1.2rem;
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.remove-guest:hover{background:var(--cream);color:var(--error)}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin-bottom:1rem;
+}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group label{
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--warm-gray);
+}
+.form-group input,.form-group select,.form-group textarea{
+  border:1px solid var(--sand);
+  border-radius:8px;
+  padding:.7rem .9rem;
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.9rem;font-weight:300;
+  color:var(--charcoal);
+  background:var(--cream);
+  transition:border-color .2s,box-shadow .2s;
+  outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--olive);
+  box-shadow:0 0 0 3px rgba(122,139,111,.12);
+}
+.form-group textarea{resize:vertical;min-height:70px}
+
+/* Toggle buttons shared style */
+.toggle-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.toggle-btn{
+  flex:1;min-width:0;padding:.6rem .4rem;
+  border:1px solid var(--sand);border-radius:8px;
+  background:var(--cream);cursor:pointer;
+  font-family:'Josefin Sans',sans-serif;font-size:.82rem;font-weight:300;
+  color:var(--warm-gray);text-align:center;
+  transition:all .25s;
+  white-space:nowrap;
+}
+.toggle-btn.active{
+  background:var(--olive);color:var(--white);border-color:var(--olive);
+}
+.toggle-btn:hover:not(.active){border-color:var(--olive);color:var(--olive)}
+
+/* Diet-specific green tint */
+.diet-btn.active{
+  background:var(--olive-dark);color:var(--white);border-color:var(--olive-dark);
+}
+
+/* Intolerances */
+.field-label{
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--warm-gray);margin-bottom:.5rem;
+}
+.chips-grid{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  margin-bottom:1rem;
+}
+.chip{
+  padding:.45rem .9rem;
+  border:1px solid var(--sand);border-radius:20px;
+  background:var(--cream);cursor:pointer;
+  font-family:'Josefin Sans',sans-serif;font-size:.8rem;font-weight:300;
+  color:var(--warm-gray);
+  transition:all .25s;user-select:none;
+}
+.chip.active{
+  background:var(--blush);border-color:var(--gold);color:var(--charcoal);
+}
+.chip:hover:not(.active){border-color:var(--gold)}
+
+.altro-input{
+  margin-top:.5rem;
+  display:none;
+}
+.altro-input.show{display:block}
+
+/* Card inner section divider */
+.card-divider{
+  border:none;border-top:1px solid var(--sand);
+  margin:1.2rem 0;
+}
+
+/* Add guest button */
+.add-guest-btn{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  width:100%;padding:1rem;
+  border:2px dashed var(--sand);border-radius:12px;
+  background:transparent;cursor:pointer;
+  font-family:'Josefin Sans',sans-serif;font-size:.9rem;font-weight:300;
+  color:var(--warm-gray);
+  transition:all .25s;
+  margin-top:.5rem;
+}
+.add-guest-btn:hover{
+  border-color:var(--olive);color:var(--olive);
+  background:rgba(122,139,111,.04);
+}
+.add-guest-btn svg{width:18px;height:18px}
+
+/* Submit */
+.submit-btn{
+  display:block;
+  width:100%;max-width:320px;
+  margin:2.5rem auto 0;
+  padding:1rem 2rem;
+  background:var(--olive);color:var(--white);
+  border:none;border-radius:8px;cursor:pointer;
+  font-family:'Josefin Sans',sans-serif;
+  font-size:1rem;font-weight:400;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.submit-btn:hover{background:var(--olive-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(92,107,82,.3)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.submit-btn .spinner{
+  display:none;
+  width:20px;height:20px;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  margin:0 auto;
+}
+.submit-btn.loading .btn-text{display:none}
+.submit-btn.loading .spinner{display:inline-block}
+
+/* Confirmation overlay */
+.confirmation{
+  display:none;
+  position:fixed;inset:0;z-index:100;
+  background:rgba(42,42,42,.4);
+  backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+  padding:1.5rem;
+  opacity:0;transition:opacity .4s;
+}
+.confirmation.show{display:flex;opacity:1}
+.confirmation-card{
+  background:var(--white);
+  border-radius:16px;
+  padding:3rem 2.5rem;
+  text-align:center;
+  max-width:460px;width:100%;
+  transform:translateY(20px);
+  transition:transform .4s ease;
+}
+.confirmation.show .confirmation-card{transform:translateY(0)}
+.confirmation-card .check-icon{
+  width:64px;height:64px;
+  background:var(--olive);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+}
+.confirmation-card .check-icon svg{width:30px;height:30px;color:white}
+.confirmation-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:400;margin-bottom:.5rem;
+}
+.confirmation-card p{color:var(--warm-gray);font-size:.9rem;line-height:1.7}
+.close-confirm{
+  margin-top:1.5rem;padding:.7rem 2rem;
+  border:1px solid var(--sand);border-radius:8px;
+  background:transparent;cursor:pointer;
+  font-family:'Josefin Sans',sans-serif;font-size:.85rem;
+  color:var(--warm-gray);transition:all .2s;
+}
+.close-confirm:hover{border-color:var(--olive);color:var(--olive)}
+
+/* Error toast */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--error);color:white;
+  padding:.8rem 1.5rem;border-radius:8px;
+  font-size:.85rem;z-index:200;
+  transition:transform .3s ease;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+  text-align:center;
+  max-width:90%;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Footer */
+.footer{
+  text-align:center;
+  padding:2rem;
+  color:var(--sand);
+  font-size:.75rem;
+  letter-spacing:.1em;
+}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(5px)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Intersection observer reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-img left"></div>
+    <div class="hero-bg-img right"></div>
+    <div class="hero-bg-fade"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="names">
+      <span>Enrico</span>
+      <span class="ampersand">&</span>
+      <span>Zaira</span>
+    </h1>
+    <div class="divider"></div>
+    <p class="date-line">29 Agosto 2026</p>
+    <p class="venue-line">Oasi San Nazzaro — Monteroduni (IS)</p>
+  </div>
+  <a href="#venues" class="scroll-cta" aria-label="Scopri di più">
+    <span>Scopri di più</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- VENUES -->
+<section class="venues reveal" id="venues">
+  <p class="venues-title">I luoghi del nostro giorno speciale</p>
+  <div class="venues-grid">
+    <div class="venue-card">
+      <img src="santuario.jpg" alt="Basilica Minore dell'Addolorata di Castelpetroso" loading="lazy">
+      <div class="venue-card-body">
+        <h3>Cerimonia</h3>
+        <p>Basilica Minore dell'Addolorata — Castelpetroso (IS)</p>
+      </div>
+    </div>
+    <div class="venue-card">
+      <img src="oasi.jpg" alt="Oasi San Nazzaro" loading="lazy">
+      <div class="venue-card-body">
+        <h3>Ricevimento</h3>
+        <p>Oasi San Nazzaro — Monteroduni (IS)</p>
+      </div>
+    </div>
+  </div>
+  <div class="venues-divider"></div>
+</section>
+
+<!-- RSVP FORM -->
+<section class="rsvp-section reveal" id="rsvp">
+  <h2 class="section-title">Conferma la tua presenza</h2>
+  <p class="section-sub">Compila il modulo per ogni ospite del tuo gruppo</p>
+
+  <div class="guests-container" id="guestsContainer"></div>
+
+  <button class="add-guest-btn" id="addGuestBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+    Aggiungi ospite
+  </button>
+
+  <button class="submit-btn" id="submitBtn" type="button">
+    <span class="btn-text">Invia Conferma</span>
+    <span class="spinner"></span>
+  </button>
+</section>
+
+<!-- CONFIRMATION MODAL -->
+<div class="confirmation" id="confirmation">
+  <div class="confirmation-card">
+    <div class="check-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3>Grazie!</h3>
+    <p>La tua conferma è stata ricevuta.<br>Non vediamo l'ora di festeggiare insieme a voi!</p>
+    <button class="close-confirm" id="closeConfirm">Chiudi</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer class="footer">E & Z — 29.08.2026</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// ⚠️  CONFIGURA QUI il tuo Google Apps Script URL
+// ─────────────────────────────────────────────
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3hMyq4pQ5ozyaPAsiGeEKxtMXEbPYW1A-LVR1wvFRrjsQdjYs69yZYWuC0DVvcCla/exec';
+// ─────────────────────────────────────────────
+
+const INTOLERANCES = ['Celiachia', 'Lattosio', 'Nichel', 'Altro'];
+const DIETS = ['Vegetariano', 'Vegano'];
+let guestCount = 0;
+
+function createGuestCard(index) {
+  const id = `guest_${index}`;
+  const card = document.createElement('div');
+  card.className = 'guest-card';
+  card.dataset.index = index;
+  card.innerHTML = `
+    <div class="guest-card-header">
+      <span class="guest-number">Ospite ${index}</span>
+      ${index > 1 ? `<button class="remove-guest" type="button" title="Rimuovi ospite">&times;</button>` : ''}
+    </div>
+
+    <!-- Nome / Cognome -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="${id}_nome">Nome</label>
+        <input type="text" id="${id}_nome" name="nome" required placeholder="Nome">
+      </div>
+      <div class="form-group">
+        <label for="${id}_cognome">Cognome</label>
+        <input type="text" id="${id}_cognome" name="cognome" required placeholder="Cognome">
+      </div>
+    </div>
+
+    <!-- Tipo ospite -->
+    <div class="form-group" style="margin-bottom:1rem">
+      <label>Tipo ospite</label>
+      <div class="toggle-row type-toggle">
+        <button type="button" class="toggle-btn active" data-value="Adulto">Adulto</button>
+        <button type="button" class="toggle-btn" data-value="Bambino/a">Bambino/a</button>
+      </div>
+    </div>
+
+    <hr class="card-divider">
+
+    <!-- Preferenze alimentari -->
+    <div class="form-group" style="margin-bottom:1rem">
+      <label>Preferenze alimentari</label>
+      <div class="toggle-row diet-toggle">
+        <button type="button" class="toggle-btn diet-btn active" data-value="Nessuna">Nessuna</button>
+        <button type="button" class="toggle-btn diet-btn" data-value="Vegetariano">Vegetariano</button>
+        <button type="button" class="toggle-btn diet-btn" data-value="Vegano">Vegano</button>
+      </div>
+    </div>
+
+    <!-- Intolleranze / Allergie -->
+    <div class="field-label">Intolleranze / Allergie</div>
+    <div class="chips-grid">
+      ${INTOLERANCES.map(i => `<button type="button" class="chip intol-chip" data-value="${i}">${i}</button>`).join('')}
+    </div>
+    <div class="form-group altro-input" id="${id}_altro_wrap">
+      <label for="${id}_altro">Specifica allergia / intolleranza</label>
+      <input type="text" id="${id}_altro" placeholder="Es. frutta secca, crostacei…">
+    </div>
+
+    <!-- Note -->
+    <div class="form-group">
+      <label for="${id}_note">Note</label>
+      <textarea id="${id}_note" placeholder="Richieste particolari, seggiolone, ecc."></textarea>
+    </div>
+  `;
+
+  // Type toggle (single select)
+  card.querySelectorAll('.type-toggle .toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      card.querySelectorAll('.type-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Diet toggle (single select)
+  card.querySelectorAll('.diet-toggle .diet-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      card.querySelectorAll('.diet-toggle .diet-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Intolerance chips (multi select)
+  card.querySelectorAll('.intol-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('active');
+      const altroWrap = card.querySelector('.altro-input');
+      const altroActive = card.querySelector('.intol-chip[data-value="Altro"]').classList.contains('active');
+      altroWrap.classList.toggle('show', altroActive);
+    });
+  });
+
+  // Remove guest
+  const removeBtn = card.querySelector('.remove-guest');
+  if (removeBtn) {
+    removeBtn.addEventListener('click', () => {
+      card.remove();
+      renumberGuests();
+    });
+  }
+
+  return card;
+}
+
+function renumberGuests() {
+  document.querySelectorAll('.guest-card').forEach((card, i) => {
+    card.querySelector('.guest-number').textContent = `Ospite ${i + 1}`;
+    card.dataset.index = i + 1;
+  });
+}
+
+function addGuest() {
+  guestCount++;
+  const container = document.getElementById('guestsContainer');
+  const card = createGuestCard(guestCount);
+  container.appendChild(card);
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(12px)';
+  requestAnimationFrame(() => {
+    card.style.transition = 'opacity .4s, transform .4s';
+    card.style.opacity = '1';
+    card.style.transform = 'translateY(0)';
+  });
+}
+
+function getFormData() {
+  const cards = document.querySelectorAll('.guest-card');
+  const guests = [];
+  let valid = true;
+
+  cards.forEach(card => {
+    const nome = card.querySelector('input[name="nome"]');
+    const cognome = card.querySelector('input[name="cognome"]');
+    const tipo = card.querySelector('.type-toggle .toggle-btn.active')?.dataset.value || 'Adulto';
+    const dieta = card.querySelector('.diet-toggle .diet-btn.active')?.dataset.value || 'Nessuna';
+    const intol = Array.from(card.querySelectorAll('.intol-chip.active')).map(c => c.dataset.value);
+    const altroText = card.querySelector('.altro-input input')?.value.trim() || '';
+    const note = card.querySelector('textarea')?.value.trim() || '';
+
+    if (!nome.value.trim() || !cognome.value.trim()) {
+      valid = false;
+      [nome, cognome].forEach(el => {
+        if (!el.value.trim()) {
+          el.style.borderColor = 'var(--error)';
+          setTimeout(() => el.style.borderColor = '', 2000);
+        }
+      });
+    }
+
+    // Replace "Altro" with actual text
+    const intoleranze = intol.map(i => i === 'Altro' && altroText ? `Altro: ${altroText}` : i);
+
+    guests.push({
+      nome: nome.value.trim(),
+      cognome: cognome.value.trim(),
+      tipo,
+      dieta: dieta === 'Nessuna' ? '' : dieta,
+      intolleranze: intoleranze.join(', '),
+      note
+    });
+  });
+
+  return { guests, valid };
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+async function submitForm() {
+  const { guests, valid } = getFormData();
+  if (!valid) return showToast('Compila nome e cognome di ogni ospite');
+  if (!guests.length) return showToast('Aggiungi almeno un ospite');
+
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ guests })
+    });
+    document.getElementById('confirmation').classList.add('show');
+  } catch (e) {
+    showToast('Errore di invio. Riprova tra poco.');
+    console.error(e);
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+// Event listeners
+document.getElementById('addGuestBtn').addEventListener('click', addGuest);
+document.getElementById('submitBtn').addEventListener('click', submitForm);
+document.getElementById('closeConfirm').addEventListener('click', () => {
+  document.getElementById('confirmation').classList.remove('show');
+});
+
+// Intersection observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Start with one guest card
+addGuest();
+</script>
+</body>
+</html>
